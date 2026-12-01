@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descargar SSWAC</title>
+  <meta name="description" content="Descarga la app SSWAC para Android: avisos y consulta de WAC para el personal de la agencia.">
+  <meta name="theme-color" content="#0E34A1">
+  <link rel="icon" href="../favicon.png">
+  <!--
+    Página de descarga. La copia release.yml a $SITE_URL/downloads/ junto a los
+    APK. Versión, fecha y novedades salen de ../changelog.json y el tamaño de
+    cada APK de su Content-Length, así que no hay que tocarla en cada versión.
+  -->
+  <style>
+    @font-face { font-family: "Lexend Deca"; font-weight: 400; src: url("../assets/assets/fonts/LexendDeca-400.ttf"); font-display: swap; }
+    @font-face { font-family: "Lexend Deca"; font-weight: 600; src: url("../assets/assets/fonts/LexendDeca-600.ttf"); font-display: swap; }
+
+    :root {
+      --primary: #0E34A1;
+      --primary-dark: #00337E;
+      --ink: #0E0E0C;
+      --muted: #475C95;
+      --bg: #F3F3F3;
+      --card: #FFFFFF;
+      --line: #DDE3F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Lexend Deca", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(40rem 30rem at 110% -10%, rgba(150, 211, 255, .45), transparent 70%),
+        radial-gradient(30rem 25rem at -20% 30%, rgba(102, 158, 219, .25), transparent 70%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+
+    header { text-align: center; margin-bottom: 2rem; }
+    header img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 8px 24px rgba(14, 52, 161, .25); }
+    h1 { font-size: 1.9rem; font-weight: 600; margin: 1rem 0 .25rem; color: var(--primary-dark); }
+    header p { margin: 0; color: var(--muted); }
+    .version { display: inline-block; margin-top: .75rem; font-size: .85rem; color: var(--muted);
+      background: rgba(14, 52, 161, .07); border-radius: 99px; padding: .2rem .8rem; }
+
+    .card { background: var(--card); border-radius: 16px; padding: 1.25rem; margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+    h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .75rem; color: var(--primary-dark); }
+
+    .btn { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%;
+      padding: 1rem; border-radius: 12px; font: inherit; font-weight: 600; font-size: 1.05rem;
+      text-decoration: none; background: var(--primary); color: #fff; transition: background .15s; }
+    .btn:hover, .btn:focus-visible { background: var(--primary-dark); }
+    .btn svg { width: 1.3rem; height: 1.3rem; flex: none; }
+    .btn small { font-weight: 400; opacity: .8; font-size: .85rem; }
+    .alt { display: block; text-align: center; margin-top: .75rem; color: var(--muted); font-size: .9rem; }
+    .alt a { color: var(--primary); }
+
+
+    ol { margin: 0; padding-left: 1.3rem; }
+    ol li { margin-bottom: .45rem; }
+    ol li:last-child { margin-bottom: 0; }
+    .note { margin: .75rem 0 0; font-size: .9rem; color: var(--muted); }
+
+    ul.changes { margin: 0; padding-left: 1.2rem; }
+    ul.changes li { margin-bottom: .4rem; }
+    .date { font-weight: 400; font-size: .85rem; color: var(--muted); }
+
+    footer { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 2rem; }
+    footer a { color: var(--primary); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icons/Icon-192.png" alt="" width="88" height="88">
+    <h1>SSWAC</h1>
+    <p>Avisos y consulta de WAC para el personal de la agencia.</p>
+    <span class="version" id="version" hidden></span>
+  </header>
+
+
+  <section class="card">
+    <a class="btn" id="apk" href="sswac.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+      <span>Descargar para Android <small id="apk-size"></small></span>
+    </a>
+    <span class="alt">¿Móvil antiguo y no se instala? Prueba la
+      <a id="apk32" href="sswac-32bits.apk" download>versión de 32 bits</a><span id="apk32-size"></span>.</span>
+  </section>
+
+  <section class="card">
+    <h2>Cómo instalarla</h2>
+    <ol>
+      <li>Toca <b>Descargar para Android</b> y espera a que termine.</li>
+      <li>Abre el archivo <b>sswac.apk</b> desde la notificación o desde la carpeta Descargas.</li>
+      <li>Si Android avisa de que no permite instalar apps de este origen, toca <b>Ajustes</b>, activa <b>Permitir de esta fuente</b> y vuelve atrás.</li>
+      <li>Toca <b>Instalar</b>. Si aparece Play Protect, elige <b>Instalar de todos modos</b>.</li>
+      <li>Abre SSWAC, inicia sesión con tu usuario de WAC y acepta las notificaciones.</li>
+    </ol>
+    <p class="note">Cuando haya una versión nueva, la propia app te avisará y la descargará desde aquí. No hace falta desinstalar la anterior.</p>
+  </section>
+
+  <section class="card" id="changes-card" hidden>
+    <h2>Novedades <span class="date" id="changes-date"></span></h2>
+    <ul class="changes" id="changes"></ul>
+  </section>
+
+  <footer>
+    ¿Sin Android? Usa la <a href="../">versión web</a>.
+  </footer>
+</main>
+
+<script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+
+
+    const mb = (bytes) => (bytes / 1048576).toFixed(0) + " MB";
+
+    async function size(url, el, wrap) {
+      try {
+        const res = await fetch(url, { method: "HEAD", cache: "no-cache" });
+        const len = Number(res.headers.get("content-length"));
+        if (res.ok && len > 0) el.textContent = wrap(mb(len));
+      } catch { /* sin tamaño, no pasa nada */ }
+    }
+    size($("apk").href, $("apk-size"), (s) => "· " + s);
+    size($("apk32").href, $("apk32-size"), (s) => " (" + s + ")");
+
+    const fmtDate = (iso) => {
+      const d = new Date(iso + "T12:00:00");
+      return isNaN(d) ? iso : d.toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+    };
+
+    fetch("../changelog.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((data) => {
+        const latest = data.latest;
+        $("version").textContent = `Versión ${latest.version} · ${fmtDate(latest.date)}`;
+        $("version").hidden = false;
+        const entry = (data.entries || []).find((e) => e.build === latest.build);
+        if (entry && entry.changes.length) {
+          for (const c of entry.changes) {
+            const li = document.createElement("li");
+            li.textContent = c;
+            $("changes").append(li);
+          }
+          $("changes-date").textContent = "· versión " + latest.version;
+          $("changes-card").hidden = false;
+        }
+      })
+      .catch(() => { /* la página sirve igual sin changelog */ });
+  })();
+</script>
+</body>
+</html>
